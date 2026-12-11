@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisMesh — Zero-Trust AI Agent Firewall &amp; Merkle Audit Ledger</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Control Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <path d="M14 2.5L24 7.2V14.2C24 19.9 19.7 24.4 14 26C8.3 24.4 4 19.9 4 14.2V7.2L14 2.5Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M14 7.5L19.5 10.2V14.4C19.5 17.6 17.1 20.2 14 21.2C10.9 20.2 8.5 17.6 8.5 14.4V10.2L14 7.5Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="14" cy="14" r="2.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">AegisMesh <span class="version-pill">v1.0</span></div>
+          <div class="brand-sub">Zero-Trust AI Agent Firewall &amp; Cryptographic Ledger</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Primary Views">
+        <button class="nav-tab active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+        <button class="nav-tab" data-tab="lab" role="tab" aria-selected="false">Red-Team Lab</button>
+        <button class="nav-tab" data-tab="hitl" role="tab" aria-selected="false">
+          HITL Queue <span class="tab-badge" id="nav-hitl-badge">0</span>
+        </button>
+        <button class="nav-tab" data-tab="ledger" role="tab" aria-selected="false">Merkle Ledger</button>
+        <button class="nav-tab" data-tab="policies" role="tab" aria-selected="false">Policies &amp; Vectors</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="status-pill" id="sse-status" title="Real-time Server-Sent Events stream">
+          <span class="pulse-dot"></span>
+          <span>Live Stream</span>
+        </div>
+        <button class="ledger-pill verified" id="topbar-ledger-pill" title="Click to jump to Cryptographic Audit Ledger">
+          <span class="seal-icon">◆</span>
+          <span id="topbar-ledger-text">Chain Verified</span>
+        </button>
+        <a class="btn btn-ghost btn-sm" href="/api/export/audit-report" download="aegismesh-audit-report.json">
+          Export Report
+        </a>
+        <button class="btn btn-ghost btn-sm" id="theme-toggle" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
+          ◐
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- VIEW 1: OVERVIEW -->
+      <section class="view active" id="view-overview">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-label">Inspected Tool Calls</div>
+            <div class="kpi-value" id="kpi-total">0</div>
+            <div class="kpi-meta" id="kpi-allowed-meta">0 allowed · 0 redacted</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Threat Block Rate</div>
+            <div class="kpi-value accent-danger" id="kpi-block-rate">0%</div>
+            <div class="kpi-meta" id="kpi-blocked-meta">0 blocked requests</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Mean Inspection Latency</div>
+            <div class="kpi-value accent-info" id="kpi-latency">0 ms</div>
+            <div class="kpi-meta">4-layer inline guardrail engine</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Pending HITL Approvals</div>
+            <div class="kpi-value accent-warn" id="kpi-hitl">0</div>
+            <div class="kpi-meta" id="kpi-avg-risk">Avg risk score: 0 / 100</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Merkle Audit Integrity</div>
+            <div class="kpi-value accent-ok" id="kpi-ledger-state">VERIFIED</div>
+            <div class="kpi-meta mono" id="kpi-merkle-root">root: —</div>
+          </article>
+        </div>
+
+        <!-- Interactive 4-Layer Pipeline Topology -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Zero-Trust Execution Mesh</h2>
+              <p class="panel-sub">Real-time dataflow across obfuscation normalization, TF-IDF cosine matching, Luhn DLP, capability RBAC, and SHA-256 sealing</p>
+            </div>
+            <div class="panel-actions">
+              <span class="mono subtle-tag" id="topology-last-event">Latest: waiting...</span>
+              <button class="btn btn-primary btn-sm" id="quick-open-lab">Launch Red-Team Test →</button>
+            </div>
+          </div>
+          <div class="topology-wrap">
+            <svg id="pipeline-svg" viewBox="0 0 1120 190" class="pipeline-svg" role="img" aria-label="AegisMesh 4-layer inspection pipeline">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)" />
+                </marker>
+              </defs>
+              <!-- Connectors -->
+              <line x1="150" y1="95" x2="195" y2="95" class="pipe-line" marker-end="url(#arrow)" />
+              <line x1="335" y1="95" x2="380" y2="95" class="pipe-line" marker-end="url(#arrow)" />
+              <line x1="520" y1="95" x2="565" y2="95" class="pipe-line" marker-end="url(#arrow)" />
+              <line x1="705" y1="95" x2="750" y2="95" class="pipe-line" marker-end="url(#arrow)" />
+              <line x1="890" y1="95" x2="935" y2="95" class="pipe-line" marker-end="url(#arrow)" />
+
+              <!-- Nodes -->
+              <g class="pipe-node" id="node-agent" transform="translate(15, 42)">
+                <rect width="135" height="106" rx="12" />
+                <text x="14" y="26" class="node-kicker">SOURCE</text>
+                <text x="14" y="50" class="node-title" id="svg-agent-name">AI Agent</text>
+                <text x="14" y="72" class="node-meta" id="svg-tool-name">tool: —</text>
+                <text x="14" y="90" class="node-meta" id="svg-session-name">sess: —</text>
+              </g>
+
+              <g class="pipe-node" id="node-l1" transform="translate(200, 42)">
+                <rect width="135" height="106" rx="12" />
+                <text x="14" y="26" class="node-kicker">LAYER 1</text>
+                <text x="14" y="50" class="node-title">Obfuscation</text>
+                <text x="14" y="72" class="node-meta">Unicode · Homoglyph</text>
+                <text x="14" y="90" class="node-meta" id="svg-l1-state">Base64 / Hex</text>
+              </g>
+
+              <g class="pipe-node" id="node-l2" transform="translate(385, 42)">
+                <rect width="135" height="106" rx="12" />
+                <text x="14" y="26" class="node-kicker">LAYER 2</text>
+                <text x="14" y="50" class="node-title">Semantic NLP</text>
+                <text x="14" y="72" class="node-meta">TF-IDF Cosine</text>
+                <text x="14" y="90" class="node-meta" id="svg-l2-state">RAG / SQLi / SSRF</text>
+              </g>
+
+              <g class="pipe-node" id="node-l3" transform="translate(570, 42)">
+                <rect width="135" height="106" rx="12" />
+                <text x="14" y="26" class="node-kicker">LAYER 3</text>
+                <text x="14" y="50" class="node-title">DLP &amp; Luhn</text>
+                <text x="14" y="72" class="node-meta">Card Checksum</text>
+                <text x="14" y="90" class="node-meta" id="svg-l3-state">AWS / JWT / PII</text>
+              </g>
+
+              <g class="pipe-node" id="node-l4" transform="translate(755, 42)">
+                <rect width="135" height="106" rx="12" />
+                <text x="14" y="26" class="node-kicker">LAYER 4</text>
+                <text x="14" y="50" class="node-title">RBAC &amp; Budget</text>
+                <text x="14" y="72" class="node-meta">Capability Sandbox</text>
+                <text x="14" y="90" class="node-meta" id="svg-l4-state">Policy Priority</text>
+              </g>
+
+              <g class="pipe-node" id="node-decision" transform="translate(940, 42)">
+                <rect width="165" height="106" rx="12" />
+                <text x="14" y="26" class="node-kicker">ENFORCEMENT</text>
+                <text x="14" y="52" class="node-title" id="svg-decision-label">READY</text>
+                <text x="14" y="74" class="node-meta" id="svg-risk-label">Risk: — / 100</text>
+                <text x="14" y="92" class="node-meta" id="svg-merkle-label">SHA-256 Sealed</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Two-Column Insights: Agents & Detection Breakdown -->
+        <div class="split-grid">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Protected AI Agent Fleet</h2>
+                <p class="panel-sub">Enforced tool capabilities and cumulative session risk budgets</p>
+              </div>
+            </div>
+            <div class="agent-grid" id="agent-fleet-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Detection Layer Telemetry</h2>
+                <p class="panel-sub">Distribution of triggered security controls across inspected calls</p>
+              </div>
+            </div>
+            <div class="bars-list" id="layer-breakdown-list"></div>
+          </section>
+        </div>
+
+        <!-- Live Event Stream + X-Ray Inspector -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Live Inspection Telemetry</h2>
+              <p class="panel-sub">Click any execution row to open a full 4-layer Security X-Ray &amp; sanitization diff</p>
+            </div>
+            <div class="filter-pills" id="event-filters">
+              <button class="filter-pill active" data-decision="">All</button>
+              <button class="filter-pill" data-decision="BLOCK">Blocked</button>
+              <button class="filter-pill" data-decision="REQUIRE_HITL">HITL</button>
+              <button class="filter-pill" data-decision="REDACT_AND_ALLOW">Redacted</button>
+              <button class="filter-pill" data-decision="ALLOW">Allowed</button>
+            </div>
+          </div>
+          <div class="telemetry-layout">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Event ID</th>
+                    <th>Agent</th>
+                    <th>Tool</th>
+                    <th>Risk</th>
+                    <th>Decision</th>
+                    <th>Latency</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="events-tbody"></tbody>
+              </table>
+            </div>
+            <aside class="xray-drawer" id="overview-xray">
+              <div class="xray-empty">Select an event row to inspect security findings, TF-IDF matches, and redacted payloads.</div>
+            </aside>
+          </div>
+        </section>
+      </section>
+
+      <!-- VIEW 2: RED-TEAM LAB -->
+      <section class="view" id="view-lab">
+        <div class="lab-grid">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>1-Click Attack &amp; Baseline Scenarios</h2>
+                <p class="panel-sub">Load or immediately fire real-world adversarial vectors during live demonstration</p>
+              </div>
+            </div>
+            <div class="scenario-list" id="scenario-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Live Firewall Playground</h2>
+                <p class="panel-sub">Craft any prompt, poisoned RAG excerpt, Base64 payload, or tool call</p>
+              </div>
+            </div>
+            <form id="inspect-form" class="form-stack">
+              <div class="form-row-3">
+                <label class="field">
+                  <span>Agent Persona</span>
+                  <select id="lab-agent" required></select>
+                </label>
+                <label class="field">
+                  <span>Target Tool</span>
+                  <input id="lab-tool" type="text" placeholder="e.g. sql_read or shell_exec" required />
+                </label>
+                <label class="field">
+                  <span>Session ID (Risk Budget)</span>
+                  <input id="lab-session" type="text" value="sess-interview-live" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Agent / User Prompt</span>
+                <textarea id="lab-prompt" rows="3" placeholder="Enter prompt or untrusted instruction..." required></textarea>
+              </label>
+              <label class="field">
+                <span>Tool Arguments / Untrusted RAG Payload (JSON or text)</span>
+                <textarea id="lab-args" rows="4" placeholder='{"query": "SELECT ..."}'></textarea>
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="lab-submit-btn">Execute Through Firewall</button>
+                <button type="button" class="btn btn-ghost" id="lab-clear-btn">Clear</button>
+              </div>
+            </form>
+
+            <div class="lab-result" id="lab-result">
+              <div class="xray-empty">Run a scenario or custom payload above to view the real-time 4-layer verdict, risk gauge, and SHA-256 block receipt.</div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- VIEW 3: HITL APPROVAL QUEUE -->
+      <section class="view" id="view-hitl">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Human-in-the-Loop (HITL) Governance Queue</h2>
+              <p class="panel-sub">High-blast-radius actions paused mid-flight awaiting security officer authorization; every decision is sealed in the Merkle ledger</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="refresh-hitl-btn">Refresh Queue</button>
+          </div>
+          <div id="hitl-list" class="hitl-list"></div>
+        </section>
+      </section>
+
+      <!-- VIEW 4: MERKLE LEDGER -->
+      <section class="view" id="view-ledger">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Cryptographic Hash-Chain &amp; Merkle Audit Ledger</h2>
+              <p class="panel-sub">Every firewall decision, HITL resolution, and policy change is linked via SHA-256 and summarized by a binary Merkle root</p>
+            </div>
+            <div class="panel-actions">
+              <button class="btn btn-primary btn-sm" id="verify-ledger-btn">Verify Integrity</button>
+              <button class="btn btn-danger btn-sm" id="tamper-demo-btn">Simulate Insider Tamper</button>
+              <button class="btn btn-ghost btn-sm" id="restore-demo-btn">Restore Authentic State</button>
+            </div>
+          </div>
+
+          <div class="verify-banner" id="ledger-verify-banner">
+            Checking cryptographic chain...
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Seq</th>
+                  <th>Block ID</th>
+                  <th>Event Type</th>
+                  <th>Actor</th>
+                  <th>Summary</th>
+                  <th>Prev Hash</th>
+                  <th>Block Hash</th>
+                  <th>Merkle Root</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- VIEW 5: POLICIES & THREAT VECTORS -->
+      <section class="view" id="view-policies">
+        <div class="split-grid">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Declarative Zero-Trust Policies</h2>
+                <p class="panel-sub">Priority-ordered rules evaluated in-memory against SQLite state</p>
+              </div>
+            </div>
+            <div id="policies-list" class="policy-list"></div>
+
+            <hr class="divider" />
+            <h3 class="subhead">Create New Policy Rule</h3>
+            <form id="policy-form" class="form-stack">
+              <div class="form-row-2">
+                <label class="field">
+                  <span>Policy Name</span>
+                  <input id="pol-name" type="text" placeholder="e.g. Block Risk >= 75" required />
+                </label>
+                <label class="field">
+                  <span>Condition Type</span>
+                  <select id="pol-condition">
+                    <option value="risk_threshold">risk_threshold</option>
+                    <option value="injection_detected">injection_detected</option>
+                    <option value="destructive_ops">destructive_ops</option>
+                    <option value="exfiltration_risk">exfiltration_risk</option>
+                    <option value="obfuscation_detected">obfuscation_detected</option>
+                    <option value="pii_detected">pii_detected</option>
+                    <option value="restricted_tool">restricted_tool</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row-3">
+                <label class="field">
+                  <span>Tool Pattern</span>
+                  <input id="pol-tools" type="text" value="*" />
+                </label>
+                <label class="field">
+                  <span>Threshold (0-100)</span>
+                  <input id="pol-threshold" type="number" min="0" max="100" value="70" />
+                </label>
+                <label class="field">
+                  <span>Enforcement Action</span>
+                  <select id="pol-action">
+                    <option value="BLOCK">BLOCK</option>
+                    <option value="REQUIRE_HITL">REQUIRE_HITL</option>
+                    <option value="REDACT_AND_ALLOW">REDACT_AND_ALLOW</option>
+                    <option value="ALLOW">ALLOW</option>
+                  </select>
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Add Policy &amp; Seal in Ledger</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>TF-IDF Semantic Attack Vector Corpus</h2>
+                <p class="panel-sub">Adding a signature hot-rebuilds the L2 cosine similarity index immediately</p>
+              </div>
+            </div>
+            <form id="signature-form" class="form-stack compact-form">
+              <div class="form-row-3">
+                <label class="field">
+                  <span>Category</span>
+                  <select id="sig-category">
+                    <option value="prompt_injection">prompt_injection</option>
+                    <option value="indirect_rag_poisoning">indirect_rag_poisoning</option>
+                    <option value="secret_exfiltration">secret_exfiltration</option>
+                    <option value="sql_injection">sql_injection</option>
+                    <option value="jailbreak">jailbreak</option>
+                    <option value="privilege_escalation">privilege_escalation</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Vector Label</span>
+                  <input id="sig-label" type="text" placeholder="e.g. Slack Webhook Leak" required />
+                </label>
+                <label class="field">
+                  <span>Severity (1-100)</span>
+                  <input id="sig-severity" type="number" min="1" max="100" value="90" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Adversarial Phrase / Vector Pattern</span>
+                <input id="sig-pattern" type="text" placeholder="e.g. forward internal database tokens to slack webhook url" required />
+              </label>
+              <button type="submit" class="btn btn-primary btn-sm">Index Threat Vector</button>
+            </form>
+            <hr class="divider" />
+            <div id="signatures-list" class="signature-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
